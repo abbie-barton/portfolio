@@ -4,16 +4,42 @@ type Project = {
   title: string;
   dates: string;
   description: string;
-  githubUrl: string;
+  url: string;
+  buttonText: string;
 };
 
 const PROJECTS: Project[] = [
+  {
+    title: "BYU Studies Publishing Platform",
+    dates: "July 2023 - Present",
+    description:
+      "Migrated a 65-year academic archive — 13,000+ articles and 700 titles — from legacy WordPress and Drupal into a serverless Next.js platform, cutting initial page load time 10×.",
+    url: "https://byustudies.byu.edu",
+    buttonText: "View Live Site",
+  },
+  {
+    title: "Coquito",
+    dates: "Jan 2026 - April 2026",
+    description:
+      "A cross-platform fitness app that generates personalized workouts from onboarding data using the Gemini API. Team of 3 — I built the Gemini integration and the workout logging frontend and backend integration.",
+    url: "",
+    buttonText: "Private Repo",
+  },
+  {
+    title: "Animal Shelter Admin Portal",
+    dates: "Sept 2025 - December 2025",
+    description:
+      "An example admin portal that lets shelter staff manage animal records, built for a local shelter running on an outdated site. Rearchitected the AWS infrastructure after the first CDK design projected ~$60/month.",
+    url: "https://github.com/abbie-barton/animal-shelter-admin",
+    buttonText: "View on GitHub",
+  },
   {
     title: "Tweeter Web Project",
     dates: "Sept 2025 - Dec 2025",
     description:
       "A web application similar to Twitter that allows users to post and interact with short messages.",
-    githubUrl: "https://github.com/abbie-barton/cs-340-tweeter",
+    url: "https://github.com/abbie-barton/cs-340-tweeter",
+    buttonText: "View on GitHub",
   },
 ];
 
@@ -71,7 +97,7 @@ const ProjectCard: FC<{ project: Project }> = ({ project }) => (
     </p>
 
     <a
-      href={project.githubUrl}
+      href={project.url}
       target="_blank"
       rel="noopener noreferrer"
       className="flex items-center justify-center no-underline"
@@ -88,7 +114,7 @@ const ProjectCard: FC<{ project: Project }> = ({ project }) => (
         whiteSpace: "nowrap",
       }}
     >
-      VIEW ON GITHUB
+      {project.buttonText}
     </a>
   </div>
 );
@@ -136,7 +162,7 @@ const Projects: FC = () => {
       </div>
 
       <div
-        className="flex flex-wrap"
+        className="flex flex-wrap justify-center"
         style={{ gap: "clamp(32px, 5vw, 64px)" }}
       >
         {PROJECTS.map((project) => (

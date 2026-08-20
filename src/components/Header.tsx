@@ -9,18 +9,6 @@ const blob = (delay: number, x: number, y: number) => ({
   transition: { duration: 1.6, delay, ease: EASE },
 });
 
-const BirdIcon: FC = () => (
-  <svg
-    width="32"
-    height="24"
-    viewBox="0 0 36 28"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <path d="M2 16C5 9 14 6 20 10C24 6 29 3 36 1C31 9 22 11 19 10C23 15 24 22 21 26C17 22 12 23 10 27C8 22 5 18 2 16Z" />
-  </svg>
-);
-
 const Header: FC = () => {
   return (
     <header
@@ -32,7 +20,17 @@ const Header: FC = () => {
     >
       {/* Nav */}
       <nav className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-10 pt-6 pb-12">
-        <BirdIcon />
+        <span
+          style={{
+            fontFamily: "'Josefin Sans', sans-serif",
+            fontSize: "clamp(20px, 1.8vw, 28px)",
+            fontWeight: 500,
+            letterSpacing: "0.04em",
+            color: "#6b6375",
+          }}
+        >
+          AB
+        </span>
         <ul
           className="flex list-none gap-10 p-0 text-black"
           style={{
